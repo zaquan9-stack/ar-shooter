@@ -12,7 +12,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Ekstrak projek
-        run: unzip -q ARShooter-source.zip
+        run: |
+          ls
+          unzip -q -o '*.zip'
+          ls
 
       - uses: actions/setup-java@v4
         with:
@@ -22,6 +25,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
+          build-root-directory: ARShooter
 
       - name: Build debug APK
         working-directory: ARShooter
