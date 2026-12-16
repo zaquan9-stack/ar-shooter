@@ -17,6 +17,10 @@ jobs:
           unzip -q -o '*.zip'
           ls
 
+      - name: Tukar package name
+        run: |
+          grep -rl "com.example.arshooter" ARShooter --include=*.gradle --include=*.kts --include=*.xml --include=*.kt --include=*.java --include=*.pro --include=*.json | xargs -r sed -i 's/com\.example\.arshooter/com.ubistelo.arshooter/g'
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
